@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discord Remote</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1>Discord Remote</h1>
+      <p class="muted">Control your server through your bot (send / edit bot messages / delete).</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div class="col">
+          <label>Dashboard Key</label>
+          <input id="key" type="password" placeholder="DASHBOARD_KEY" autocomplete="off" />
+        </div>
+        <div class="col">
+          <label>&nbsp;</label>
+          <button id="connect">Connect</button>
+        </div>
+      </div>
+      <div id="status" class="status muted">Not connected.</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Target</h2>
+        <label>Server</label>
+        <select id="guilds"></select>
+
+        <label>Channel</label>
+        <select id="channels"></select>
+
+        <div class="muted hint">
+          Tip: Enable “Developer Mode” in Discord to copy Channel IDs / Message IDs faster.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Send</h2>
+        <label>Message</label>
+        <textarea id="sendText" rows="5" placeholder="Type a message..."></textarea>
+        <button id="sendBtn">Send</button>
+        <pre id="sendResult" class="out"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Edit (bot messages only)</h2>
+        <label>Message ID</label>
+        <input id="editId" placeholder="Paste message id" />
+        <label>New content</label>
+        <textarea id="editText" rows="4" placeholder="New content..."></textarea>
+        <button id="editBtn">Edit</button>
+        <pre id="editResult" class="out"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Delete</h2>
+        <label>Message ID</label>
+        <input id="delId" placeholder="Paste message id" />
+        <button id="delBtn" class="danger">Delete</button>
+        <pre id="delResult" class="out"></pre>
+      </div>
+    </section>
+
+    <footer class="muted foot">
+      Security: never share your DASHBOARD_KEY. Anyone who has it can use your dashboard.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
